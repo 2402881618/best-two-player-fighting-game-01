@@ -1,3 +1,11 @@
+// Ember Clash — a two-player fighting game played on one keyboard, in the browser.
+// This entry file is the packager, not the game itself: it gathers the finished
+// game folder and its screenshots, stages them in the judging output folder, and
+// asks the vendored helper to write the dossier summary the judge reads from.
+// To try it on this machine, set MAKEFUN_OUTPUT_DIR to a scratch folder and run
+// this file with Node 22; the staged copy can then be served locally for a browser.
+const EMBER_CLASH_ENTRY = { name: 'Ember Clash', version: '1.0.0' };
+
 // A working best-game-01 entry (Node 22, standard library only): the game is this directory's
 // game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
 // modules, no library and no network request), and the program hands it in. It copies game/ and
@@ -21,6 +29,7 @@ import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTE
 
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+console.log(`[ember-clash] staging ${EMBER_CLASH_ENTRY.name} v${EMBER_CLASH_ENTRY.version} into ${out}`);
 
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
